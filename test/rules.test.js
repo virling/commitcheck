@@ -18,7 +18,7 @@ test("an empty message fails", () => {
 test("maxSubject counts characters of the first line", () => {
   assert.deepEqual(rules("x".repeat(72)), []);
   assert.deepEqual(rules("x".repeat(73)), ["maxSubject"]);
-  assert.deepEqual(rules("é".repeat(10), { maxSubject: 10 }), []);
+  assert.deepEqual(rules("\u00E9".repeat(10), { maxSubject: 10 }), []);
   assert.equal(check("x".repeat(61), { ...DEFAULTS, maxSubject: 59 }).problems[0].message, "subject is 61 characters (max 59)");
 });
 test("maxLines counts non-empty lines and ignores comments", () => {
@@ -51,13 +51,13 @@ test("noAttribution catches generated-with lines and the robot emoji", () => {
 test("noEmoji catches emoji but not symbols like the copyright sign", () => {
   assert.deepEqual(rules("Fix bug \u{1F41B}"), []);
   assert.deepEqual(rules("Fix bug \u{1F41B}", { noEmoji: true }), ["noEmoji"]);
-  assert.deepEqual(rules("Love it ❤️", { noEmoji: true }), ["noEmoji"]);
-  assert.deepEqual(rules("Update © year", { noEmoji: true }), []);
+  assert.deepEqual(rules("Love it \u2764\uFE0F", { noEmoji: true }), ["noEmoji"]);
+  assert.deepEqual(rules("Update \u00A9 year", { noEmoji: true }), []);
 });
 test("noEmDash catches the em dash only", () => {
-  assert.deepEqual(rules("Fix a — b"), []);
-  assert.deepEqual(rules("Fix a — b", { noEmDash: true }), ["noEmDash"]);
-  assert.deepEqual(rules("Fix a - b – c", { noEmDash: true }), []);
+  assert.deepEqual(rules("Fix a \u2014 b"), []);
+  assert.deepEqual(rules("Fix a \u2014 b", { noEmDash: true }), ["noEmDash"]);
+  assert.deepEqual(rules("Fix a - b \u2013 c", { noEmDash: true }), []);
 });
 test("bannedPatterns are regexes where ^ and $ match at each line", () => {
   assert.deepEqual(rules("feat: add x", { bannedPatterns: ["^(feat|fix|chore)(\\(.+\\))?!?:"] }), ["bannedPatterns"]);

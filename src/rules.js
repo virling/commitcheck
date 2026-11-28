@@ -1,6 +1,6 @@
 const AI_TOOLS = /\b(claude|anthropic|copilot|cursor|codex|openai|chatgpt|gemini|devin|aider|windsurf)\b/i;
 const ROBOT = "\u{1F916}";
-const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}️/u;
+const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/u;
 const SCISSORS = /^# -+ >8 -+$/;
 
 export function clean(text) {
@@ -32,7 +32,7 @@ export function check(message, config) {
   }
   if (config.noAttribution && text.includes(ROBOT)) fail("noAttribution", "robot emoji");
   if (config.noEmoji && EMOJI.test(text)) fail("noEmoji", "emoji");
-  if (config.noEmDash && text.includes("—")) fail("noEmDash", "em dash");
+  if (config.noEmDash && text.includes("\u2014")) fail("noEmDash", "em dash");
   for (const p of config.bannedPatterns) if (new RegExp(p, "m").test(text)) fail("bannedPatterns", `matches banned pattern /${p}/`);
   return { subject, problems };
 }
