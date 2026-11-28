@@ -28,7 +28,10 @@
   },
   "files": [
     "bin",
-    "src"
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "homepage": "https://github.com/virling/commitcheck#readme",
   "bugs": {
