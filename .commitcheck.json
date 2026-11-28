@@ -1,0 +1,8 @@
+{
+  "maxSubject": 59,
+  "maxLines": 2,
+  "noTrailers": ["Co-Authored-By"],
+  "noAttribution": true,
+  "noEmoji": true,
+  "noEmDash": true
+}
