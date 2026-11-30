@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-30
+
 ### Added
 
 - `commitcheck [<range>]`: checks every non-merge commit in a git range, by default `@{upstream}..HEAD`, and prints each failing commit with its failures.
@@ -12,4 +14,5 @@ All notable changes to this project are documented here. The format follows [Kee
 - Rules from `.commitcheck.json` or the `"commitcheck"` key in package.json: `maxSubject`, `maxLines`, `noTrailers`, `noAttribution` (AI co-author trailers, "Generated with" lines and the robot emoji, on by default), `noEmoji`, `noEmDash` and `bannedPatterns`. Unknown keys and wrong types are errors.
 - `--json` output.
 
-[Unreleased]: https://github.com/virling/commitcheck/commits/main
+[Unreleased]: https://github.com/virling/commitcheck/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/virling/commitcheck/releases/tag/v0.1.0
