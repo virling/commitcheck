@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-01
+
 ### Changed
 
 - Clearer npm description and search keywords.
@@ -18,5 +20,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - Rules from `.commitcheck.json` or the `"commitcheck"` key in package.json: `maxSubject`, `maxLines`, `noTrailers`, `noAttribution` (AI co-author trailers, "Generated with" lines and the robot emoji, on by default), `noEmoji`, `noEmDash` and `bannedPatterns`. Unknown keys and wrong types are errors.
 - `--json` output.
 
-[Unreleased]: https://github.com/virling/commitcheck/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/virling/commitcheck/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/virling/commitcheck/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/virling/commitcheck/releases/tag/v0.1.0
