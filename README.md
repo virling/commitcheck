@@ -27,13 +27,26 @@ npx @virling/commitcheck install              # write .git/hooks/commit-msg
 | `--json` | Machine-readable output. |
 | `--help` | Print usage. |
 
-Each failing commit is printed as `<short sha> <subject>` followed by its failures:
+Each failing commit is printed as `<short sha> <subject>` followed by its failures. A real run on three commits of [virling/virling](https://github.com/virling/virling), with the rules from [this repo's `.commitcheck.json`](.commitcheck.json):
 
 ```
-3f2a9c1 Add the export button
-    Co-Authored-By trailer is not allowed: Co-Authored-By: Claude <noreply@anthropic.com>
-    AI co-author: Co-Authored-By: Claude <noreply@anthropic.com>
-4 commits checked in origin/main..HEAD, 1 failed
+$ npx @virling/commitcheck 4a319d2~2..f6b3109
+f6b3109 Add post: which blog posts bring paying customers (#682)
+    AI co-author: Co-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>
+4a319d2 Add post: why Direct is the biggest traffic source (#680)
+    AI co-author: Co-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>
+2ab8306 Flag browsers that render WebGL in software as automated (#681)
+    subject is 63 characters (max 59)
+3 commits checked in 4a319d2~2..f6b3109, 3 failed
+```
+
+As a commit-msg hook it checks the message before the commit is made:
+
+```
+$ git commit -m "Add the export button to the report page" -m "Generated with Claude Code"
+commitcheck: commit message rejected
+  Add the export button to the report page
+    generated-by line: Generated with Claude Code
 ```
 
 It exits 1 if any message fails or git or the config gives an error, and 2 for an unknown flag or too many arguments. With no range and no upstream on the current branch, it asks you to pass one, such as `origin/main..HEAD`.
