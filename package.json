@@ -1,7 +1,7 @@
 {
   "name": "@virling/commitcheck",
   "version": "0.1.0",
-  "description": "Check git commit messages against simple rules, including AI tool attribution",
+  "description": "Commit message linter for git hooks and CI, with rules for AI co-author attribution",
   "type": "module",
   "bin": {
     "commitcheck": "bin/commitcheck.js"
@@ -20,7 +20,13 @@
     "lint",
     "hook",
     "co-authored-by",
-    "attribution"
+    "attribution",
+    "commitlint",
+    "git-hooks",
+    "ai",
+    "claude",
+    "copilot",
+    "cli"
   ],
   "repository": {
     "type": "git",
