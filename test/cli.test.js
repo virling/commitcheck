@@ -17,7 +17,7 @@ test("checks every commit in a range, skipping merges", () => {
   git(dir, "merge", "-q", "--no-ff", "-m", "Merge branch 'side' into main and this subject is far too long", "side");
   const r = cli(dir, `${base}..HEAD`);
   assert.equal(r.code, 1);
-  assert.equal(r.out, `${bad} Add a flag \u2014 the long way\n    Co-Authored-By trailer is not allowed: Co-Authored-By: Claude <noreply@anthropic.com>\n    AI co-author: Co-Authored-By: Claude <noreply@anthropic.com>\n    em dash\n3 commits checked in ${base}..HEAD, 1 failed\n`);
+  assert.equal(r.out, `${bad} Add a flag \u2014 the long way\n    AI co-author: Co-Authored-By: Claude <noreply@anthropic.com>\n    em dash\n3 commits checked in ${base}..HEAD, 1 failed\n`);
 });
 test("exits 0 when every commit passes", () => {
   const dir = repo();

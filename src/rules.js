@@ -25,10 +25,10 @@ export function check(message, config) {
   const banned = config.noTrailers.map((k) => k.toLowerCase());
   for (const line of lines) {
     const t = trailer(line);
-    if (t && banned.includes(t[1].toLowerCase())) fail("noTrailers", `${t[1]} trailer is not allowed: ${line}`);
-    if (!config.noAttribution) continue;
-    if (t && t[1].toLowerCase() === "co-authored-by" && AI_TOOLS.test(t[2])) fail("noAttribution", `AI co-author: ${line}`);
-    if (/^\W*generated (with|by)\b/i.test(line)) fail("noAttribution", `generated-by line: ${line}`);
+    const ai = config.noAttribution && t && t[1].toLowerCase() === "co-authored-by" && AI_TOOLS.test(t[2]);
+    if (ai) fail("noAttribution", `AI co-author: ${line}`);
+    else if (t && banned.includes(t[1].toLowerCase())) fail("noTrailers", `${t[1]} trailer is not allowed: ${line}`);
+    if (config.noAttribution && /^\W*generated (with|by)\b/i.test(line)) fail("noAttribution", `generated-by line: ${line}`);
   }
   if (config.noAttribution && text.includes(ROBOT)) fail("noAttribution", "robot emoji");
   if (config.noEmoji && EMOJI.test(text)) fail("noEmoji", "emoji");

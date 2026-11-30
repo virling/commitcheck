@@ -64,3 +64,9 @@ test("bannedPatterns are regexes where ^ and $ match at each line", () => {
   assert.deepEqual(rules("Add x\n\nWIP", { bannedPatterns: ["^WIP$"] }), ["bannedPatterns"]);
   assert.deepEqual(rules("Add x", { bannedPatterns: ["^WIP$"] }), []);
 });
+
+test("an AI co-author line banned as a trailer too is reported once", () => {
+  const config = { ...DEFAULTS, noTrailers: ["Co-Authored-By"] };
+  const msg = "Add a flag\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nCo-Authored-By: Sam Lee <sam@example.com>";
+  assert.deepEqual(check(msg, config).problems.map((p) => p.rule), ["noAttribution", "noTrailers"]);
+});
